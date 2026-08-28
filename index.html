@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Automatic Juice Dispenser Machine</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+background: #f0f2f5;
+color: #000000;
+padding: 24px 16px;
+display: flex;
+justify-content: center;
+}
+.pamphlet {
+max-width: 860px;
+width: 100%;
+background: #ffffff;
+border-radius: 40px;
+box-shadow: 0 25px 60px -15px rgba(0,0,0,0.15);
+overflow: hidden;
+border: 1px solid #e0e0e0;
+}
+.hero {
+background: #0a1e32;
+padding: 32px 32px 28px;
+color: white;
+border-bottom: 5px solid #f5b041;
+text-align: center;
+}
+.hero .uni-name { font-size: 18px; font-weight: 700; color: #f5b041; margin-bottom: 4px; }
+.hero .faculty-name { font-size: 15px; color: #b6d0e8; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 14px; margin-bottom: 16px; }
+.hero h1 { font-size: 30px; font-weight: 800; line-height: 1.3; margin-bottom: 6px; }
+.hero h1 i { color: #f5b041; margin-right: 8px; }
+.hero .sub-title { font-size: 18px; font-weight: 400; color: #b6d0e8; margin-bottom: 10px; }
+.hero .year-line { font-size: 16px; font-weight: 600; color: #f5b041; background: rgba(245, 176, 65, 0.15); padding: 4px 24px; border-radius: 30px; border: 1px solid rgba(245, 176, 65, 0.3); display: inline-block; }
+.hero .meta-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 20px; margin-top: 18px; font-size: 14px; color: #d4e2f0; border-top: 1px solid rgba(255,255,255,0.06); padding-top: 16px; }
+.hero .meta-grid i { color: #f5b041; margin-right: 4px; }
+.hero .meta-grid span { background: rgba(255,255,255,0.05); padding: 4px 16px; border-radius: 40px; }
+
+.content { padding: 28px 30px 16px; }
+.section-title { font-size: 26px; font-weight: 800; color: #000000; text-align: center; border-bottom: 4px solid #f5b041; padding-bottom: 12px; margin: 32px 0 22px; letter-spacing: 0.5px; }
+.section-title i { color: #f5b041; margin-right: 12px; }
+
+.intro { background: #f8fafd; padding: 24px 28px; border-radius: 24px; margin-bottom: 32px; border: 1px solid #e9eef3; position: relative; }
+.intro::before { content: "“"; font-size: 60px; color: #f5b041; position: absolute; top: -6px; left: 16px; opacity: 0.25; font-family: serif; }
+.intro p { font-size: 16px; line-height: 1.8; color: #000000; padding-left: 8px; position: relative; z-index: 2; }
+.intro p strong { color: #0a1e32; }
+
+.obj-list { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+.obj-list li { background: #f8faff; padding: 16px 22px; border-radius: 18px; border-left: 8px solid #f5b041; font-size: 15px; line-height: 1.6; color: #000000; }
+.obj-list li i { color: #f5b041; width: 24px; margin-right: 10px; }
+
+.chip-group { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 8px; }
+.chip { background: #0a1e32; color: white; padding: 10px 24px; border-radius: 50px; font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; gap: 10px; }
+.chip i { color: #f5b041; }
+
+.image-box {
+background: #f9f7f4;
+border: 3px dashed #b0a090;
+border-radius: 20px;
+padding: 30px 20px;
+text-align: center;
+margin: 16px 0 24px;
+}
+.image-box i { font-size: 40px; color: #b9770e; display: block; margin-bottom: 8px; }
+.image-box p { font-size: 15px; font-weight: 600; color: #000000; }
+.image-box .hint { font-size: 12px; color: #4a4a4a; font-weight: 400; margin-top: 4px; }
+.image-box img { max-width: 100%; height: auto; border-radius: 12px; border: 1px solid #d4c9b8; }
+
+/* Table Styles */
+.table-wrap { overflow-x: auto; margin: 16px 0 24px; border-radius: 16px; border: 1px solid #d4c9b8; }
+.data-table { width: 100%; border-collapse: collapse; background: white; font-size: 14px; }
+.data-table th { background: #0a1e32; color: #f5b041; padding: 12px 10px; font-weight: 700; text-align: center; border: 1px solid #1b3a5c; }
+.data-table td { padding: 10px 12px; text-align: center; border: 1px solid #e0d6c8; color: #000000; }
+.data-table tr:nth-child(even) { background: #f8faff; }
+.data-table .label-col { font-weight: 600; text-align: left; background: #fcf9f5; }
+
+.footer { margin-top: 8px; background: #0a1e32; color: #d4e2f0; padding: 28px 30px 24px; text-align: center; border-radius: 24px 24px 0 0; }
+.footer .contact { font-size: 20px; font-weight: 700; color: #f5b041; }
+.footer .contact i { margin-right: 12px; }
+.footer .dept { font-size: 14px; opacity: 0.85; line-height: 1.6; margin-top: 4px; }
+.footer .presented-by { font-size: 15px; margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.08); line-height: 2; }
+.footer .presented-by strong { color: #f5b041; }
+.footer .exhibition { background: rgba(255,255,255,0.08); padding: 8px 24px; border-radius: 50px; font-size: 13px; display: inline-block; margin-top: 8px; border: 1px solid rgba(255,255,255,0.06); }
+
+@media (max-width: 480px) {
+.hero h1 { font-size: 22px; }
+.content { padding: 20px 16px; }
+.section-title { font-size: 20px; }
+.data-table { font-size: 12px; }
+.data-table th, .data-table td { padding: 6px 4px; }
+}
+</style>
+</head>
+<body>
+
+<div class="pamphlet">
+
+<div class="hero">
+<div class="uni-name"><i class="fas fa-university"></i> UNIVERSITY OF TECHNOLOGY (YATANARPON CYBER CITY)</div>
+<div class="faculty-name"><i class="fas fa-cogs"></i> FACULTY OF PRECISION ENGINEERING</div>
+<h1><i class="fas fa-blender"></i> Automatic Juice Dispenser Machine</h1>
+<div class="sub-title">အလိုအလျောက် ဖျော်ရည်ထုတ်စက်</div>
+<div class="year-line"><i class="fas fa-calendar-check"></i> ၂၀၂၅-၂၀၂၆ ပညာသင်နှစ်</div>
+<div class="meta-grid">
+<span><i class="fas fa-calendar-alt"></i> 31, August, 2026</span>
+<span><i class="fas fa-trophy"></i> Innovative Projects Exhibition - 2026</span>
+</div>
+</div>
+
+<div class="content">
+
+<!-- University Photo -->
+<div class="image-box">
+<p>(Our University)</p>
+<p class="hint"><img src="./image.png" alt="University Photo"</p>
+</div>
+
+<!-- Introduction -->
+<div class="section-title"><i class="fas fa-align-left"></i> နိဒါန်း (Introduction)</div>
+<div class="intro">
+<p>ဤသုတေသနသည် ဖျော်ရည်ကို ပါဝင်ပစ္စည်းအမျိုးမျိုးနှင့်အတူ တိကျစွာ ရောစပ်ပြီး ခွဲတမ်းကျအောင် ထုတ်ပေးနိုင်သည့် အလိုအလျောက် ဖျော်ရည်စက်တစ်လုံးကို ဒီဇိုင်းရေးဆွဲ တည်ဆောက်ထားခြင်းဖြစ်ပါသည်။ ခွက်တင်သည့်နေရာ (cup holder) နှင့် ရွေ့လျားအစိတ်အပိုင်း (slider) တို့၏ လှုပ်ရှားမှုကို တိကျစွာ ထိန်းချုပ်နိုင်သဖြင့် ဖျော်ရည်ထည့်သည့်နေရာကို မှန်ကန်စွာ သတ်မှတ်နိုင်ပြီး ဖျော်ရည်ကိုလည်း တိကျစွာ ထည့်သွင်းပေးနိုင်ပါသည်။ ဖျော်ရည်ထည့်ခြင်းနှင့် ရောစပ်ခြင်းလုပ်ငန်းစဉ်များကို အလိုအလျောက် လုပ်ဆောင်နိုင်သောကြောင့် လက်လုပ်သာ နည်းလမ်းများနှင့် နှိုင်းယှဉ်ပါက အရည်အသွေး တစ်သမတ်တည်းရှိမှု၊ လုပ်ငန်းစဉ်မြန်ဆန်မှု နှင့် သုံးစွဲသူများ၊ စီးပွားရေးလုပ်ငန်းရှင်များအတွက် အဆင်ပြေလွယ်ကူမှုများ ရရှိစေပါသည်။</p>
+</div>
+
+<!-- SolidWorks Model -->
+<div class="image-box">
+<p>SolidWorks Model (3D ဒီဇိုင်းပုံ)</p>
+<p class="hint"><img src="./Screenshot 2026-08-28 085348.png" alt="SolidWorks Model"</p>
+</div>
+
+<!-- Objectives -->
+<div class="section-title"><i class="fas fa-bullseye"></i> ရည်ရွယ်ချက်များ (Objectives)</div>
+<ul class="obj-list">
+<li><i class="fas fa-blender"></i> ပါဝင်ပစ္စည်းအမျိုးမျိုး၏ အရည်အသွေးဆိုင်ရာ သဘာတရားများကို အသုံးချရန်။</li>
+<li><i class="fas fa-robot"></i> ဖျော်ရည်၊ ဂျယ်လ်၊ ပျော်ရည်ဖစ်နှင့် အခြားပစ္စည်းများကို ထုတ်ပေးနိုင်သော အလိုအလျောက် ဖျော်ရည်ထုတ်စက် (Automatic Juice Dispenser) တစ်ခုကို ဒီဇိုင်းရေးဆွဲရန်။</li>
+<li><i class="fas fa-microchip"></i> ပါဝင်ပစ္စည်းတစ်ခုချင်းစီကို တိကျမှန်ကန်စွာ ထုတ်ပေးနိုင်စေရန် စက်ကို ထိန်းချုပ်စနစ်တပ်ဆင်ရန်။</li>
+<li><i class="fas fa-laptop"></i> SolidWorks ဆော့ဖ်ဝဲလ်ကို အသုံးပြု၍ စက်၏ အလုံးစုံပုံစံ (Frame) ကို ဒီဇိုင်းရေးဆွဲရန်။</li>
+</ul>
+
+<!-- Methodology -->
+<div class="section-title"><i class="fas fa-cogs"></i> လုပ်ဆောင်မည့် နည်းလမ်း (Methodology)</div>
+<ul class="obj-list">
+<li><i class="fas fa-check-circle"></i> Option အမျိုးအစားများကို သတ်မှတ်ခြင်း။</li>
+<li><i class="fas fa-check-circle"></i> Water tank size ကို သတ်မှတ်ခြင်း။</li>
+<li><i class="fas fa-check-circle"></i> Size of cup အသုံးပြုမည့် ခွက်အရ အရွယ်အစားကို ရွေးချယ်ခြင်း။</li>
+<li><i class="fas fa-check-circle"></i> အသုံးပြုမည့် ပျော်ရည်နှင့် ဖျော်ရည်အမျိုးအစားများကို ရွေးချယ်ခြင်း။</li>
+<li><i class="fas fa-check-circle"></i> အရည်အသွေးဆိုင်ရာ နှုန်းကို တွက်ချက်ပြီး ခွက်ထဲထည့်မည့် ဖျော်ရည်ပမာဏကို သတ်မှတ်ခြင်း။</li>
+<li><i class="fas fa-check-circle"></i> Belt and Pulley, ဖျော်ရည်ဖျော်စက် ဒီဇိုင်းကို တွက်ချက်ခြင်း။</li>
+<li><i class="fas fa-check-circle"></i> Cup holder ၏ ကွေးညွှတ်နိုင်ရည်ကို တွက်ချက်ခြင်း။</li>
+<li><i class="fas fa-check-circle"></i> ဖျော်စက်အတွက် လိုအပ်မည့် လည်ပတ်အား (Torque), Slider အစိတ်အပိုင်းနှင့် ဖျော်စက်အတွက် ဖျော်စက်များကို ရွေးချယ်ခြင်း။</li>
+<li><i class="fas fa-check-circle"></i> Overall Frame: စက်၏ ကိုယ်ထည်ဖာင့် တစ်ခုလုံးကို ဒီဇိုင်းဆွဲခြင်း။</li>
+<li><i class="fas fa-check-circle"></i> ဒီဇိုင်းနှင့် Controller (သို့မဟုတ် App ကဲ့သို့ ထိန်းချုပ်မှုစနစ်) ကို စစ်ဆေးပြီး နောက်ဆုံးအဆင့် စမ်းသပ်ခြင်းနှင့် ချိန်ညှိခြင်း။</li>
+</ul>
+
+<!-- Components -->
+<div class="section-title"><i class="fas fa-microchip"></i> အသုံးပြုသည့် အစိတ်အပိုင်းများ (Components)</div>
+<div class="chip-group">
+<span class="chip"><i class="fas fa-sync-alt"></i> Stepper Motor</span>
+<span class="chip"><i class="fas fa-bolt"></i> DC Motors</span>
+<span class="chip"><i class="fas fa-microchip"></i> Raspberry Pi Pico W</span>
+<span class="chip"><i class="fas fa-cog"></i> Belt and Pulley</span>
+<span class="chip"><i class="fas fa-tint"></i> Pumps</span>
+<span class="chip"><i class="fas fa-arrow-up"></i> Shaft</span>
+<span class="chip"><i class="fas fa-water"></i> Flexible Soft PVC Pipes</span>
+<span class="chip"><i class="fas fa-toggle-on"></i> Push Buttons</span>
+<span class="chip"><i class="fas fa-cubes"></i> Frame</span>
+<span class="chip"><i class="fas fa-battery-full"></i> Power Supply</span>
+</div>
+
+<!-- ===== TABLE 1: Single Pump Timing ===== -->
+<div class="section-title"><i class="fas fa-clock"></i> ဖျော်ရည်တစ်ခွက်စာ လုပ်ငန်းစဉ် (Single Pump)</div>
+<div class="table-wrap">
+<table class="data-table">
+<thead>
+<tr>
+<th>Pump</th>
+<th>ရှေ့လျှေးချိန်</th>
+<th>ရပ်ညှိချိန်</th>
+<th>နောက်လျှေးချိန်</th>
+<th>စုစုပေါင်းချိန်</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><strong>Pump 1</strong></td><td>4s</td><td>8s</td><td>4s</td><td>16s</td></tr>
+<tr><td><strong>Pump 2</strong></td><td>5s</td><td>8s</td><td>5s</td><td>18s</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- ===== TABLE 2: Dual Pump Timing (Juice with Ingredients) ===== -->
+<div class="section-title"><i class="fas fa-clock"></i> ဖျော်ရည်တစ်ခွက်စာ လုပ်ငန်းစဉ် (Juice with Ingredients)</div>
+<div class="table-wrap">
+<table class="data-table">
+<thead>
+<tr>
+<th>မီနူး</th>
+<th>ပထမပန် ရှေ့လျှေးချိန် (75%)</th>
+<th>ရပ်ညှိချိန်</th>
+<th>နောက်ပန် ရှေ့လျှေးချိန် (25%)</th>
+<th>ရပ်ညှိချိန်</th>
+<th>ပေါင်းစပ်ရမွှေချိန်</th>
+<th>မောင်းနှင်ချိန်</th>
+<th>စုစုပေါင်းချိန်</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><strong>p1 & p3</strong></td><td>4s</td><td>6s</td><td>3s</td><td>2s</td><td>8s</td><td>11s</td><td>34s</td></tr>
+<tr><td><strong>p1 & p4</strong></td><td>4s</td><td>6s</td><td>4s</td><td>2s</td><td>8s</td><td>11s</td><td>35s</td></tr>
+<tr><td><strong>p2 & p3</strong></td><td>5s</td><td>6s</td><td>2s</td><td>2s</td><td>8s</td><td>11s</td><td>34s</td></tr>
+<tr><td><strong>p2 & p4</strong></td><td>5s</td><td>6s</td><td>3s</td><td>2s</td><td>8s</td><td>11s</td><td>35s</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- Applications -->
+<div class="section-title"><i class="fas fa-globe-asia"></i> အသုံးပြုသည့်နေရာများ (Applications)</div>
+<ul class="obj-list">
+<li><i class="fas fa-hotel"></i> ဟိုတယ်၊ Restaurants & Cafes</li>
+<li><i class="fas fa-utensils"></i> Fast Food Chains</li>
+<li><i class="fas fa-dumbbell"></i> Gyms & Fitness Centers</li>
+<li><i class="fas fa-plane"></i> Airports & Lounges</li>
+<li><i class="fas fa-store"></i> Supermarkets & Malls</li>
+</ul>
+
+<!-- Final Machine / Testing Image -->
+<div class="image-box">
+<p>စက်အပြီးသတ်ပုံ / လက်တွေ့စမ်းသပ်မှု (Final Machine / Testing)</p>
+<p class="hint"><img src="./Screenshot 2026-08-28 085355.png" alt="Final Machine"</p>
+</div>
+
+</div>
+
+<div class="footer">
+<div class="contact"><i class="fas fa-envelope"></i> preutycc2022@gmail.com</div>
+<div class="dept">
+<i class="fas fa-university"></i> UNIVERSITY OF TECHNOLOGY (YATANARPON CYBER CITY) <br>
+FACULTY OF PRECISION ENGINEERING
+</div>
+<div class="presented-by">
+<strong><i class="fas fa-user-graduate"></i> Presented by:</strong><br>
+Ma Shoon Tin Zar Thaw
+<br><br>
+<strong><i class="fas fa-chalkboard-teacher"></i> Supervisor</strong><br>
+Dr. Thin Thin Maw (Professor)
+</div>
+<div class="exhibition">
+<i class="fas fa-trophy"></i> Innovative Projects Exhibition - 2026
+</div>
+</div>
+
+</div>
+
+</body>
+</html>
